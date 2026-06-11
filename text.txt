@@ -1,0 +1,343 @@
+Kiến thức chi tiết về hiển thị dùng printf()
+I. Giới thiệu hàm printf()
+Chức năng: Hàm printf() thuộc thư viện chuẩn <stdio.h>, được sử dụng để xuất thông tin ra màn hình (console).
+
+Cú pháp cơ bản:
+
+int printf(const char *format, ...);
+format: Một chuỗi định dạng chứa văn bản thông thường và các mã định dạng (placeholders) để hiển thị giá trị.
+
+Các tham số khác: Là danh sách các giá trị tương ứng với mã định dạng trong chuỗi.
+
+Kết quả: Hàm trả về số ký tự được in ra.
+
+II. Các mã định dạng phổ biến
+Dưới đây là danh sách các mã định dạng được sử dụng với printf():
+
+Mã định dạng Miêu tả Ví dụ
+
+%d : Số nguyên thập phân, ví dụ 123, -456
+
+%i : Số nguyên (giống %d), ví dụ 123, -456
+
+%u : Số nguyên không dấu, ví dụ 123, 456
+
+%f : Số thực dạng dấu phẩy động (float), ví dụ 123.456
+
+%lf Số thực dấu phẩy động (double), ví dụ 123.456
+
+%g : Số thực dạng dấu phẩy động thu gọn (float và double), ví dụ 123.456000 thành 123.456
+
+%e, %E : Ký hiệu khoa học, ví dụ (1.23e+03, 1.23E+03)
+
+%c : Một ký tự, ví dụ 'A'
+
+%s : Một chuỗi ký tự, ví dụ "Hello, world!"
+
+%p : Địa chỉ con trỏ, ví dụ 0x7ffee5b2
+
+%o : Số nguyên ở hệ bát phân (hệ 8), ví dụ 077
+
+%x, %X : Số nguyên ở hệ thập lục phân (hệ 16), ví dụ 7b, 7B
+
+%% : Ký tự %, dùng để in ra %
+
+III. Cách sử dụng hàm printf()
+1. Xuất số nguyên
+Cú pháp:
+
+printf("%d", value);
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    int a = 10, b = -20;
+    printf("So nguyen a = %d, b = %d\n", a, b);
+    return 0;
+}
+Kết quả:
+
+So nguyen a = 10, b = -20
+2. Xuất số thực
+Cú pháp:
+
+printf("%f", value);
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    float pi = 3.141592;
+    printf("Gia tri cua Pi = %.2f\n", pi); // làm tròn 2 chữ số thập phân
+    return 0;
+}
+Kết quả:
+
+Gia tri cua Pi = 3.14
+3. Xuất ký tự
+Cú pháp:
+
+printf("%c", value);
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    char c = 'A';
+    printf("Ky tu: %c\n", c);
+    return 0;
+}
+Kết quả:
+
+Ky tu: A
+4. Xuất chuỗi
+Cú pháp:
+
+printf("%s", value);
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    char str[] = "Lap trinh C";
+    printf("Chuoi: %s\n", str);
+    return 0;
+}
+Kết quả:
+
+Chuoi: Lap trinh C
+5. Xuất giá trị theo hệ cơ số khác
+Ví dụ xuất hệ bát phân và thập lục phân:
+
+#include <stdio.h>
+ 
+int main() {
+    int num = 123;
+    printf("So nguyen: %d\n", num);
+    printf("So o he bat phan: %o\n", num);
+    printf("So o he thap luc phan: %x\n", num);
+    return 0;
+}
+Kết quả:
+
+So nguyen: 123
+So o he bat phan: 173
+So o he thap luc phan: 7b
+IV. Kỹ thuật định dạng
+1. Canh lề và độ rộng
+Cách đặt độ rộng tối thiểu:
+
+printf("%5d", value); // In với tối thiểu 5 ký tự
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    int num = 7;
+    printf("|%5d|\n", num);   // Canh phải
+    printf("|%-5d|\n", num);  // Canh trái
+    return 0;
+}
+Kết quả:
+
+|    7|
+|7    |
+2. Làm tròn số thực
+Cú pháp:
+
+printf("%.nf", value); // n là số chữ số thập phân
+Ví dụ:
+
+#include <stdio.h>
+ 
+int main() {
+    float num = 12.34567;
+    printf("Goc: %.2f\n", num); // chỉ in 2 chữ số thập phân
+    return 0;
+}
+Kết quả:
+
+Goc: 12.35
+3. Ký tự %
+Cách in ký tự %:
+
+printf("Ti le: 50%%\n");
+Kết quả:
+
+Ti le: 50%
+V. Tổng hợp ví dụ nâng cao
+#include <stdio.h>
+ 
+int main() {
+    int soNguyen = 10;
+    float soThuc = 3.1415;
+    char kyTu = 'C';
+    char chuoi[] = "Lap trinh C";
+ 
+    printf("So nguyen: %d\n", soNguyen);
+    printf("So thuc: %.2f\n", soThuc);
+    printf("Ky tu: %c\n", kyTu);
+    printf("Chuoi: %s\n", chuoi);
+ 
+    printf("Dinh dang he thap luc phan: %x\n", soNguyen);
+    printf("Canh phai: |%5d|\n", soNguyen);
+    printf("Canh trai: |%-5d|\n", soNguyen);
+ 
+    return 0;
+}
+Kết quả:
+
+So nguyen: 10
+So thuc: 3.14
+Ky tu: C
+Chuoi: Lap trinh C
+Dinh dang he thap luc phan: a
+Canh phai: |   10|
+Canh trai: |10   |
+VI. Ghi chú quan trọng
+Thư viện: Phải thêm <stdio.h> để sử dụng hàm printf.
+
+Độ dài chuỗi: Hãy đảm bảo không vượt quá giới hạn bộ nhớ.
+
+Độ chính xác của số thực: Có thể chỉnh sửa bằng cách thay đổi số chữ số thập phân.
+
+Kết luận: printf() là một trong những công cụ mạnh mẽ trong C để xuất thông tin. Nắm vững các mã định dạng và cách sử dụng giúp bạn làm việc hiệu quả hơn khi lập trình.
+
+#---
+I. Ký tự đặc biệt trong C là gì?
+Ký tự đặc biệt (Escape Character) trong C là các ký tự không in ra hoặc thực hiện một tác vụ đặc biệt. Chúng bắt đầu bằng dấu gạch chéo ngược (\) và theo sau là một ký tự xác định tác vụ đó. Những ký tự này được sử dụng chủ yếu trong chuỗi để định nghĩa các chức năng như xuống dòng, nhảy tab, hoặc in dấu gạch chéo.
+
+II. Danh sách các ký tự đặc biệt trong C
+\n : Xuống dòng mới (phím Enter)
+
+\t : Nhảy một tab (phím Tab)
+
+\r : Quay lại đầu dòng nhưng không xuống dòng, chuyển các ký tự sau \r về đầu dòng
+
+\\ : In dấu gạch chéo ngược
+
+\" : In dấu ngoặc kép
+
+\' : In dấu nháy đơn
+
+\a : Phát ra âm thanh (beep)
+
+\b : Lùi lại một ký tự (phím Backspace)
+
+\f : Nhảy tới trang mới (Form feed)
+
+\v : Nhảy dọc (Vertical tab)
+
+\? : In dấu chấm hỏi "?"
+
+\0 : Ký tự null (kết thúc chuỗi)
+
+III. Cách sử dụng các ký tự đặc biệt trong C
+\\ - Dấu gạch chéo ngược
+
+#include <stdio.h>
+int main() {
+    printf("Dấu gạch chéo ngược: \\ ");
+    return 0;
+}
+Output:
+
+Dấu gạch chéo ngược: \ 
+\n - Xuống dòng
+
+#include <stdio.h>
+int main() {
+    printf("Hello\nWorld!");
+    return 0;
+}
+Output:
+
+Hello
+World!
+\t - Tab ngang
+
+#include <stdio.h>
+int main() {
+    printf("Cot 1\tCot 2\tCot 3");
+    return 0;
+}
+Output:
+
+Cot 1  Cot 2  Cot 3
+\" - In dấu ngoặc kép
+
+#include <stdio.h>
+int main() {
+    printf("Anh ấy nói: \"Chào bạn!\"");
+    return 0;
+}
+Output:
+
+Anh ấy nói: "Chào bạn!"
+\r - Quay đầu dòng (chuyển về đầu dòng)
+
+#include <stdio.h>
+int main() {
+    printf("Hello World\r12345");
+    return 0;
+}
+Output:
+
+12345 World
+\b - Lùi lại một ký tự
+
+#include <stdio.h>
+int main() {
+    printf("Hello\b!");
+    return 0;
+}
+Output:
+
+Hell!
+\a - Beep (âm thanh cảnh báo)
+
+#include <stdio.h>
+int main() {
+    printf("Cảnh báo!\a");
+    return 0;
+}
+Output:
+
+Hiển thị chữ "Cảnh báo!" và phát ra âm thanh beep.
+
+IV. Bài tập áp dụng
+Bài tập 1: Viết chương trình hiển thị thông tin sau:
+
+Cot 1    Cot 2    Cot 3
+1234     5678     91011
+Gợi ý:
+
+Sử dụng ký tự \t để tạo tab.
+
+Bài tập 2: Viết chương trình hiển thị câu nói:
+
+"C:\Program Files\" là đường dẫn cài đặt.
+Gợi ý:
+
+Kết hợp \\ và \" để in.
+
+Bài tập 3: Viết chương trình in một hình tam giác cân với \n và \t như sau:
+
+    *
+   * *
+  *   *
+ *******
+Bài tập 4: Viết chương trình hiển thị một chuỗi và sau đó lùi lại một ký tự để hiển thị dấu "!" thay thế cho ký tự cuối.
+
+V. Lưu ý khi sử dụng ký tự đặc biệt
+Chỉ sử dụng trong chuỗi hoặc ký tự: Các ký tự này chỉ hoạt động khi đặt trong dấu ngoặc kép "..." hoặc dấu nháy đơn '...'.
+
+Thận trọng với \0: Ký tự này được dùng để kết thúc chuỗi, nên bất kỳ dữ liệu sau \0 sẽ bị bỏ qua.
+
+VI. Tổng kết
+Ký tự đặc biệt trong C là công cụ quan trọng để định dạng và thao tác chuỗi hiệu quả.
+
+Hiểu và sử dụng đúng cách các ký tự đặc biệt giúp tối ưu hóa chương trình và tạo đầu ra trực quan hơn.
+
+#---

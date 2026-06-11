@@ -1,0 +1,124 @@
+Solution: Xác định số thứ n trong dãy Fibonacci
+Dãy Fibonacci
+Dãy Fibonacci được định nghĩa như sau:
+
+F(0) = 0
+
+F(1) = 1
+
+F(n) = F(n-1) + F(n-2) với n ≥ 2
+
+Chương trình C
+#include <stdio.h>
+ 
+// Hàm tính số Fibonacci thứ n
+long long fibonacci(int n) {
+    // Trường hợp cơ sở
+    if (n == 0) {
+        return 0;
+    } else if (n == 1) {
+        return 1;
+    }
+    // Công thức đệ quy
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+ 
+int main() {
+    int n;
+ 
+    // Nhập số thứ n
+    printf("Nhập số thứ n trong dãy Fibonacci: ");
+    scanf("%d", &n);
+ 
+    // Kiểm tra điều kiện n hợp lệ
+    if (n < 0) {
+        printf("Vui lòng nhập một số nguyên không âm.\n");
+        return 1;
+    }
+ 
+    // Gọi hàm và in kết quả
+    long long result = fibonacci(n);
+    printf("Số thứ %d trong dãy Fibonacci là: %lld\n", n, result);
+ 
+    return 0;
+}
+Giải thích chương trình
+Hàm fibonacci
+
+Mục đích: Tính số Fibonacci thứ nn.
+
+Cách hoạt động:
+
+Nếu n = 0, trả về 0 (cơ sở).
+
+Nếu n = 1, trả về 1 (cơ sở).
+
+Nếu n > 1, trả về F(n-1) + F(n-2) (đệ quy).
+
+Hàm main
+
+Nhập số n:
+
+Yêu cầu người dùng nhập một số nguyên nn không âm.
+
+Nếu n < 0, thông báo lỗi.
+
+Gọi hàm Fibonacci:
+
+Tính F(n) bằng cách gọi hàm fibonacci.
+
+In kết quả:
+
+Hiển thị số Fibonacci thứ nn.
+
+Ví dụ chạy thử
+Input:
+
+Nhập số thứ n trong dãy Fibonacci: 10
+Output:
+
+Số thứ 10 trong dãy Fibonacci là: 55
+Giải thích:
+(0) = 0, F(1) = 1, F(2) = 1, F(3) = 2, ...
+
+F(10) = F(9) + F(8) = 34 + 21 = 55.
+
+Nâng cấp hiệu suất
+Hàm Fibonacci sử dụng đệ quy ở trên có thể không hiệu quả khi nn lớn (do tính chất gọi hàm đệ quy lặp đi lặp lại). Để cải thiện, bạn có thể sử dụng cách sau:
+
+Tối ưu bằng lập trình động (Dynamic Programming)
+#include <stdio.h>
+ 
+// Hàm tính số Fibonacci thứ n bằng mảng động
+long long fibonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+ 
+    long long fib[n + 1];
+    fib[0] = 0;
+    fib[1] = 1;
+ 
+    for (int i = 2; i <= n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+ 
+    return fib[n];
+}
+ 
+int main() {
+    int n;
+ 
+    printf("Nhập số thứ n trong dãy Fibonacci: ");
+    scanf("%d", &n);
+ 
+    if (n < 0) {
+        printf("Vui lòng nhập một số nguyên không âm.\n");
+        return 1;
+    }
+ 
+    long long result = fibonacci(n);
+    printf("Số thứ %d trong dãy Fibonacci là: %lld\n", n, result);
+ 
+    return 0;
+}
+Cách này giúp chương trình chạy nhanh hơn nhiều, đặc biệt với giá trị n lớn.

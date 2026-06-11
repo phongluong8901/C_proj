@@ -1,0 +1,73 @@
+Solution: Đếm số lượng số nguyên tố trong đoạn [n,m]
+Dưới đây là chương trình chi tiết để đếm số lượng số nguyên tố trong đoạn [n, m]:
+
+#include <stdio.h>
+#include <math.h>
+ 
+// Hàm kiểm tra số nguyên tố
+int isPrime(int num) {
+    if (num < 2) return 0; // Số nhỏ hơn 2 không phải số nguyên tố
+    for (int i = 2; i <= sqrt(num); i++) {
+        if (num % i == 0) return 0; // Chia hết thì không phải số nguyên tố
+    }
+    return 1; // Là số nguyên tố
+}
+ 
+// Hàm chính
+int main() {
+    int n, m;
+ 
+    // Nhập giá trị của n và m
+    printf("Nhập hai số nguyên n và m (n <= m): ");
+    scanf("%d %d", &n, &m);
+ 
+    // Đếm số lượng số nguyên tố
+    int count = 0;
+    for (int i = n; i <= m; i++) {
+        if (isPrime(i)) {
+            count++;
+        }
+    }
+ 
+    // Xuất kết quả
+    printf("Số lượng số nguyên tố trong đoạn [%d, %d] là: %d\n", n, m, count);
+ 
+    return 0;
+}
+Giải thích chương trình:
+Hàm isPrime:
+
+Hàm nhận vào một số nguyên và kiểm tra xem số đó có phải là số nguyên tố hay không.
+
+Số nguyên tố là số lớn hơn 1 và chỉ chia hết cho 1 và chính nó.
+
+Kiểm tra tất cả các ước từ 2 đến sqrt(num):
+
+Nếu tìm thấy số nào chia hết, kết luận không phải số nguyên tố.
+
+Hàm main:
+
+Nhập giá trị nn và mm từ người dùng.
+
+Sử dụng vòng lặp for để duyệt tất cả các số từ nn đến mm.
+
+Kiểm tra từng số trong đoạn [n,m][n, m] bằng hàm isPrime:
+
+Nếu số đó là số nguyên tố, tăng biến đếm count.
+
+Xuất kết quả:
+
+Hiển thị số lượng số nguyên tố tìm được.
+
+Ví dụ chạy chương trình:
+Input
+
+Nhập hai số nguyên n và m (n <= m): 10 20
+Output
+
+Số lượng số nguyên tố trong đoạn [10, 20] là: 4
+(Trong đoạn [10, 20], các số nguyên tố là: 11, 13, 17, 19)
+
+Một số cải tiến có thể thực hiện:
+Tối ưu hoá việc kiểm tra số nguyên tố (sử dụng Sàng Eratosthenes).
+

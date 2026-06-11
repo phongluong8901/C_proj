@@ -1,0 +1,112 @@
+Thuật toán sắp xếp Bubble Sort
+1. Giới thiệu về thuật toán Bubble Sort
+Thuật toán Bubble Sort là một thuật toán sắp xếp đơn giản, dễ hiểu, hoạt động dựa trên việc lặp qua mảng và hoán đổi các phần tử không đúng thứ tự. Sau mỗi vòng lặp, phần tử lớn nhất sẽ "nổi" lên vị trí cuối cùng (hoặc nhỏ nhất nếu sắp xếp giảm dần).
+
+Ý tưởng:
+So sánh hai phần tử liền kề.
+
+Hoán đổi nếu phần tử đứng trước lớn hơn phần tử đứng sau.
+
+Lặp lại quá trình này cho đến khi mảng được sắp xếp.
+
+2. Cú pháp cơ bản
+Dưới đây là cách triển khai thuật toán Bubble Sort để sắp xếp một mảng số nguyên theo thứ tự tăng dần:
+
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // Hoán đổi hai phần tử
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+Giải thích:
+
+Vòng lặp ngoài: Lặp qua tất cả phần tử chưa được sắp xếp.
+
+Vòng lặp trong: So sánh và hoán đổi các cặp phần tử liền kề.
+
+3. Chương trình minh họa
+Dưới đây là một ví dụ chương trình C đầy đủ, sử dụng thuật toán Bubble Sort để sắp xếp một mảng số nguyên.
+
+#include <stdio.h>
+ 
+// Hàm Bubble Sort
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+ 
+// Hàm in mảng
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+ 
+// Chương trình chính
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+ 
+    printf("Mảng ban đầu: ");
+    printArray(arr, n);
+ 
+    bubbleSort(arr, n);
+ 
+    printf("Mảng sau khi sắp xếp: ");
+    printArray(arr, n);
+ 
+    return 0;
+}
+Kết quả khi chạy chương trình:
+Mảng ban đầu: 64 34 25 12 22 11 90 
+Mảng sau khi sắp xếp: 11 12 22 25 34 64 90
+4. Tối ưu hóa thuật toán Bubble Sort
+Một hạn chế của phiên bản cơ bản là thuật toán vẫn tiếp tục lặp qua mảng ngay cả khi mảng đã được sắp xếp. Có thể cải thiện bằng cách thêm một biến cờ (swapped) để kiểm tra xem liệu có xảy ra hoán đổi hay không.
+
+void bubbleSortOptimized(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;  // Cờ để theo dõi việc hoán đổi
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = 1; // Ghi nhận có hoán đổi
+            }
+        }
+        // Thoát sớm nếu không có hoán đổi nào
+        if (!swapped) break;
+    }
+}
+5. Phân tích độ phức tạp
+Tốt nhất : O(n), khi mảng đã được sắp xếp và tối ưu.
+
+Trung bình : O(n^2), khi mảng không được sắp xếp hoàn toàn.
+
+Tệ nhất : O(n^2), khi mảng bị sắp xếp ngược.
+
+Không gian : O(1), không sử dụng thêm bộ nhớ ngoài.
+
+6. Bài tập thực hành
+Bài tập 1: Sắp xếp một mảng số nguyên theo thứ tự giảm dần.
+
+Bài tập 2: Sử dụng Bubble Sort để sắp xếp một mảng các số thực.
+
+Bài tập 3: Sửa đổi thuật toán Bubble Sort để sắp xếp một mảng chuỗi.
+
+7. Kết luận
+Thuật toán Bubble Sort là một thuật toán dễ học, phù hợp với những người mới bắt đầu lập trình. Dù không phải là thuật toán sắp xếp hiệu quả nhất, nó cung cấp một cách tiếp cận trực quan về việc xử lý mảng và các phép hoán đổi. Bạn hãy thực hành nhiều nhé vì thực hành nhiều là cách tốt nhất để nắm vững thuật toán này.

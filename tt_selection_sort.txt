@@ -1,0 +1,161 @@
+Thuật toán sắp xếp Selection Sort
+Mục tiêu bài giảng:
+
+Hiểu được cách hoạt động của thuật toán Selection Sort.
+
+Biết cách triển khai thuật toán Selection Sort trong C.
+
+Củng cố kiến thức thông qua các ví dụ cụ thể.
+
+1. Khái niệm Selection Sort
+Selection Sort (Sắp xếp chọn) là một thuật toán sắp xếp đơn giản. Ý tưởng chính của thuật toán là:
+
+Chia mảng thành hai phần: phần đã sắp xếp và phần chưa sắp xếp.
+
+Ở mỗi lần lặp:
+
+Tìm phần tử nhỏ nhất (hoặc lớn nhất) trong phần chưa sắp xếp.
+
+Hoán đổi phần tử đó với phần tử đầu tiên của phần chưa sắp xếp.
+
+Dần dần, phần đã sắp xếp sẽ tăng lên, và toàn bộ mảng sẽ được sắp xếp.
+
+2. Phân tích thuật toán
+Đặc điểm:
+Độ phức tạp thời gian:
+
+Trường hợp tốt nhất, xấu nhất, trung bình: O(n^2).
+
+Độ phức tạp không gian: O(1).
+
+Phù hợp cho mảng kích thước nhỏ hoặc khi không quan tâm nhiều đến hiệu suất.
+
+Ưu điểm:
+Dễ hiểu và dễ triển khai.
+
+Số lượng phép so sánh không phụ thuộc vào sự sắp xếp ban đầu của mảng.
+
+Nhược điểm:
+Thực hiện số lượng phép đổi chỗ không tối ưu (so với thuật toán khác như Bubble Sort).
+
+3. Cú pháp và triển khai thuật toán Selection Sort
+Cấu trúc cơ bản của Selection Sort:
+
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        // Tìm vị trí phần tử nhỏ nhất trong đoạn từ i đến cuối mảng
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        // Đổi chỗ phần tử nhỏ nhất với phần tử tại vị trí i
+        int temp = arr[min_idx];
+        arr[min_idx] = arr[i];
+        arr[i] = temp;
+    }
+}
+4. Ví dụ minh họa
+4.1 Sắp xếp tăng dần
+Bài toán: Sắp xếp một mảng số nguyên theo thứ tự tăng dần.
+
+Mã nguồn:
+
+#include <stdio.h>
+ 
+// Hàm sắp xếp chọn
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        int temp = arr[min_idx];
+        arr[min_idx] = arr[i];
+        arr[i] = temp;
+    }
+}
+ 
+// Hàm in mảng
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+ 
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    printf("Mảng ban đầu:\n");
+    printArray(arr, n);
+    
+    selectionSort(arr, n);
+    
+    printf("Mảng sau khi sắp xếp tăng dần:\n");
+    printArray(arr, n);
+    
+    return 0;
+}
+Đầu ra:
+
+Mảng ban đầu:
+64 25 12 22 11 
+Mảng sau khi sắp xếp tăng dần:
+11 12 22 25 64 
+4.2 Sắp xếp giảm dần
+Mã nguồn:
+
+void selectionSortDescending(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int max_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] > arr[max_idx]) {
+                max_idx = j;
+            }
+        }
+        int temp = arr[max_idx];
+        arr[max_idx] = arr[i];
+        arr[i] = temp;
+    }
+}
+Cách sử dụng: Sử dụng hàm selectionSortDescending thay vì selectionSort.
+
+4.3 Ứng dụng tối ưu với các kiểu dữ liệu lớn
+Ý tưởng: Thay vì đổi chỗ toàn bộ giá trị, chỉ lưu giữ chỉ số của phần tử nhỏ nhất, giúp cải thiện hiệu suất với dữ liệu phức tạp.
+
+Mã nguồn:
+
+void selectionSortOptimized(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        if (min_idx != i) {
+            int temp = arr[min_idx];
+            arr[min_idx] = arr[i];
+            arr[i] = temp;
+        }
+    }
+}
+5. Bài tập thực hành
+Bài tập cơ bản: Viết chương trình nhập một mảng từ bàn phím và áp dụng Selection Sort để sắp xếp theo thứ tự tăng dần.
+
+Bài tập nâng cao: Sắp xếp một mảng chuỗi theo thứ tự từ điển sử dụng Selection Sort.
+
+Bài tập thách thức: Tìm vị trí của phần tử lớn nhất và nhỏ nhất trong mảng bằng thuật toán Selection Sort nhưng không sắp xếp toàn bộ.
+
+6. Tổng kết
+Selection Sort là thuật toán đơn giản, dễ hiểu và dễ cài đặt.
+
+Phù hợp cho các bài toán với dữ liệu nhỏ hoặc để minh họa ý tưởng sắp xếp.
+
+Trong thực tế, các thuật toán hiệu quả hơn như Quick Sort hoặc Merge Sort được ưa chuộng hơn khi xử lý dữ liệu lớn.
+

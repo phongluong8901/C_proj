@@ -1,0 +1,178 @@
+Thuật toán sắp xếp Heap Sort
+1. Giới thiệu về Heap Sort
+Heap Sort là một thuật toán sắp xếp dựa trên cấu trúc dữ liệu Heap. Heap là một loại cây nhị phân mà:
+
+Heap tối đa (Max Heap): Giá trị ở nút cha lớn hơn hoặc bằng giá trị ở các nút con.
+
+Heap tối thiểu (Min Heap): Giá trị ở nút cha nhỏ hơn hoặc bằng giá trị ở các nút con.
+
+Heap Sort sử dụng cấu trúc Max Heap để sắp xếp mảng theo thứ tự tăng dần và Min Heap cho thứ tự giảm dần.
+
+2. Cơ chế hoạt động của Heap Sort
+Xây dựng Max Heap từ mảng ban đầu.
+
+Hoán đổi phần tử lớn nhất (gốc của heap) với phần tử cuối mảng.
+
+Giảm kích thước heap và "heapify" lại cây để đảm bảo cấu trúc Max Heap.
+
+Lặp lại cho đến khi mảng được sắp xếp.
+
+3. Thuật toán chi tiết
+a. Hàm heapify
+Hàm này duy trì thuộc tính Max Heap của một cây con.
+
+Cú pháp:
+
+void heapify(int arr[], int n, int i) {
+    int largest = i; // Gốc ban đầu
+    int left = 2 * i + 1; // Con trái
+    int right = 2 * i + 2; // Con phải
+ 
+    // Nếu con trái lớn hơn gốc
+    if (left < n && arr[left] > arr[largest])
+        largest = left;
+ 
+    // Nếu con phải lớn hơn gốc/lớn nhất
+    if (right < n && arr[right] > arr[largest])
+        largest = right;
+ 
+    // Nếu gốc không phải là lớn nhất
+    if (largest != i) {
+        int temp = arr[i];
+        arr[i] = arr[largest];
+        arr[largest] = temp;
+ 
+        // Đệ quy heapify cây con
+        heapify(arr, n, largest);
+    }
+}
+b. Hàm heapSort
+Hàm chính thực hiện thuật toán Heap Sort.
+
+Cú pháp:
+
+void heapSort(int arr[], int n) {
+    // Bước 1: Xây dựng Max Heap
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+ 
+    // Bước 2: Trích xuất từng phần tử từ heap
+    for (int i = n - 1; i > 0; i--) {
+        // Di chuyển gốc hiện tại đến cuối
+        int temp = arr[0];
+        arr[0] = arr[i];
+        arr[i] = temp;
+ 
+        // Gọi heapify trên cây giảm kích thước
+        heapify(arr, i, 0);
+    }
+}
+4. Chương trình minh họa
+#include <stdio.h>
+ 
+// Hàm heapify duy trì Max Heap
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+ 
+    if (left < n && arr[left] > arr[largest])
+        largest = left;
+ 
+    if (right < n && arr[right] > arr[largest])
+        largest = right;
+ 
+    if (largest != i) {
+        int temp = arr[i];
+        arr[i] = arr[largest];
+        arr[largest] = temp;
+ 
+        heapify(arr, n, largest);
+    }
+}
+ 
+// Hàm chính để thực hiện Heap Sort
+void heapSort(int arr[], int n) {
+    // Xây dựng Max Heap
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+ 
+    // Sắp xếp mảng
+    for (int i = n - 1; i > 0; i--) {
+        // Hoán đổi gốc với phần tử cuối
+        int temp = arr[0];
+        arr[0] = arr[i];
+        arr[i] = temp;
+ 
+        // Duy trì Max Heap với cây con
+        heapify(arr, i, 0);
+    }
+}
+ 
+// Hàm in mảng
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+ 
+// Hàm main
+int main() {
+    int arr[] = {12, 11, 13, 5, 6, 7};
+    int n = sizeof(arr) / sizeof(arr[0]);
+ 
+    printf("Mảng ban đầu:\n");
+    printArray(arr, n);
+ 
+    heapSort(arr, n);
+ 
+    printf("Mảng sau khi sắp xếp:\n");
+    printArray(arr, n);
+ 
+    return 0;
+}
+5. Giải thích chương trình
+Tạo Max Heap:
+
+Xây dựng Max Heap từ nửa cuối mảng (n/2 - 1 đến 0).
+
+heapify đảm bảo thuộc tính Max Heap.
+
+Sắp xếp:
+
+Di chuyển gốc (lớn nhất) đến cuối mảng.
+
+Giảm kích thước cây heap.
+
+Gọi lại heapify để tái cấu trúc Max Heap.
+
+Kết quả cuối:
+
+Mảng được sắp xếp theo thứ tự tăng dần.
+
+6. Đầu ra chương trình
+Mảng ban đầu:
+12 11 13 5 6 7 
+Mảng sau khi sắp xếp:
+5 6 7 11 12 13
+7. Phân tích độ phức tạp
+Xây dựng Max Heap: O(n)
+
+Sắp xếp mảng (n lần heapify): O(n log n)
+
+Tổng độ phức tạp: O(n log n).
+
+Ưu điểm:
+
+Không cần bộ nhớ phụ.
+
+Đảm bảo hiệu năng O(n log n).
+
+Nhược điểm:
+
+Không ổn định (các phần tử có giá trị bằng nhau có thể đổi chỗ).
+
+8. Lưu ý khi sử dụng
+Heap Sort thích hợp cho các ứng dụng yêu cầu sắp xếp hiệu quả với dung lượng bộ nhớ hạn chế.
+
+Sử dụng để hiểu sâu về cây nhị phân và thuật toán đệ quy.

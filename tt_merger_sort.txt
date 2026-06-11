@@ -1,0 +1,200 @@
+Thuật toán sắp xếp Merge Sort
+1. Giới thiệu về Merge Sort
+Merge Sort là một thuật toán sắp xếp sử dụng chiến lược chia để trị (Divide and Conquer):
+
+Chia (Divide): Chia mảng thành hai nửa nhỏ hơn cho đến khi mỗi phần chỉ còn một phần tử.
+
+Trị (Conquer): Sắp xếp từng nửa mảng.
+
+Kết hợp (Combine): Gộp hai mảng đã sắp xếp để tạo thành mảng hoàn chỉnh theo thứ tự.
+
+2. Đặc điểm
+Độ phức tạp thời gian:
+
+Best case: O(nlog⁡n)
+
+Worst case: O(nlog⁡n)
+
+Độ phức tạp không gian: O(n)
+
+Tính ổn định: Merge Sort là một thuật toán ổn định.
+
+3. Quy trình hoạt động
+Hàm chia mảng (Divide): Chia mảng thành hai phần nhỏ:
+
+Phần trái từ chỉ số 0 đến giữa mảng.
+
+Phần phải từ chỉ số giữa đến cuối mảng.
+
+Hàm hợp nhất (Merge): Gộp hai nửa mảng đã được sắp xếp thành một mảng sắp xếp hoàn chỉnh.
+
+Đệ quy: Merge Sort gọi đệ quy chính nó để xử lý hai nửa mảng.
+
+4. Cách cài đặt Merge Sort
+a. Hàm merge
+Hàm merge dùng để kết hợp hai nửa mảng đã sắp xếp.
+
+Cú pháp:
+
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1; // Số phần tử nửa trái
+    int n2 = right - mid;    // Số phần tử nửa phải
+ 
+    // Tạo mảng tạm
+    int L[n1], R[n2];
+ 
+    // Sao chép dữ liệu vào mảng tạm
+    for (int i = 0; i < n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++)
+        R[j] = arr[mid + 1 + j];
+ 
+    // Trộn hai mảng tạm lại
+    int i = 0, j = 0, k = left;
+ 
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+ 
+    // Sao chép các phần tử còn lại
+    while (i < n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+ 
+    while (j < n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+b. Hàm mergeSort
+Hàm đệ quy để thực hiện chia và gọi merge.
+
+Cú pháp:
+
+void mergeSort(int arr[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+ 
+        // Đệ quy sắp xếp nửa trái
+        mergeSort(arr, left, mid);
+ 
+        // Đệ quy sắp xếp nửa phải
+        mergeSort(arr, mid + 1, right);
+ 
+        // Hợp nhất hai nửa mảng
+        merge(arr, left, mid, right);
+    }
+}
+5. Chương trình minh họa
+#include <stdio.h>
+ 
+// Hàm hợp nhất hai nửa mảng đã sắp xếp
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+ 
+    int L[n1], R[n2];
+ 
+    for (int i = 0; i < n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++)
+        R[j] = arr[mid + 1 + j];
+ 
+    int i = 0, j = 0, k = left;
+ 
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+ 
+    while (i < n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+ 
+    while (j < n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+ 
+// Hàm đệ quy thực hiện Merge Sort
+void mergeSort(int arr[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+ 
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+ 
+        merge(arr, left, mid, right);
+    }
+}
+ 
+// Hàm in mảng
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+ 
+// Hàm main
+int main() {
+    int arr[] = {12, 11, 13, 5, 6, 7};
+    int size = sizeof(arr) / sizeof(arr[0]);
+ 
+    printf("Mảng ban đầu:\n");
+    printArray(arr, size);
+ 
+    mergeSort(arr, 0, size - 1);
+ 
+    printf("Mảng sau khi sắp xếp:\n");
+    printArray(arr, size);
+ 
+    return 0;
+}
+6. Đầu ra của chương trình
+Mảng ban đầu:
+12 11 13 5 6 7
+Mảng sau khi sắp xếp:
+5 6 7 11 12 13
+7. Bài tập luyện tập
+Bài tập cơ bản:
+
+Sửa đổi thuật toán để sắp xếp mảng theo thứ tự giảm dần.
+
+Bài tập nâng cao:
+
+Sử dụng Merge Sort để sắp xếp một danh sách chứa cấu trúc (struct), ví dụ: danh sách sinh viên sắp xếp theo điểm số.
+
+Triển khai Merge Sort với một danh sách liên kết (Linked List).
+
+8. Kết luận
+Ưu điểm:
+
+Đảm bảo hiệu năng O(n log n) trong mọi trường hợp.
+
+Là thuật toán ổn định.
+
+Nhược điểm:
+
+Đòi hỏi bộ nhớ phụ để lưu các mảng con trong quá trình hợp nhất.
+
+Merge Sort là một thuật toán rất quan trọng, giúp hiểu sâu về lập trình đệ quy và cách tối ưu hóa xử lý dữ liệu lớn.

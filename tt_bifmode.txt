@@ -1,0 +1,120 @@
+Solution: BIGMODE
+ĐỀ BÀI:
+Cho A, B và MOD là các số nguyên dương. Tính giá trị A^B mod MOD (A mũ B mod MOD).
+
+Dữ liệu
+
+- Dòng đầu tiên gồm một số nguyên dương A (A <= 10^100000);
+
+- Dòng thứ hai gồm số nguyên dương B (B <= 10^100000);
+
+- Dòng thứ ba chứa một số nguyên dương MOD (MOD <= 10^9 + 10).
+
+Kết quả
+
+- In ra giá trị cần tính.
+
+SOLUTION THAM KHẢO
+Bài toán này yêu cầu tính A^B mod MOD, trong đó A và B có thể rất lớn. Do đó, ta phải tối ưu cách xử lý, sử dụng:
+
+Tính toán modular: Sử dụng luật (x × y) mod m = ((x mod m) × (y mod m)) mod m để giảm kích thước số.
+
+Lũy thừa nhị phân (Exponentiation by Squaring): Hiệu quả cho việc tính toán lũy thừa lớn trong thời gian logarit.
+
+Ngoài ra, do A và B rất lớn, ta cần đọc và xử lý chuỗi thay vì lưu trữ chúng dưới dạng số nguyên trong bộ nhớ.
+
+Dưới đây là giải pháp chi tiết:
+
+Mã nguồn
+
+#include <stdio.h>
+#include <string.h>
+ 
+// Hàm tính (a * b) % mod một cách an toàn khi a, b lớn
+long long multiply_mod(long long a, long long b, long long mod) {
+    return (a % mod) * (b % mod) % mod;
+}
+ 
+// Hàm tính a^b % mod sử dụng lũy thừa nhị phân
+long long power_mod(long long a, long long b, long long mod) {
+    long long result = 1;
+    while (b > 0) {
+        if (b % 2 == 1) {
+            result = multiply_mod(result, a, mod);
+        }
+        a = multiply_mod(a, a, mod);
+        b /= 2;
+    }
+    return result;
+}
+ 
+// Hàm chuyển chuỗi ký tự thành số nguyên modulo
+long long string_to_mod(char *str, long long mod) {
+    long long num = 0;
+    for (int i = 0; i < strlen(str); i++) {
+        num = (num * 10 + (str[i] - '0')) % mod;
+    }
+    return num;
+}
+ 
+int main() {
+    char A[100001], B[100001];
+    long long MOD;
+ 
+    // Đọc dữ liệu đầu vào
+    scanf("%s", A);
+    scanf("%s", B);
+    scanf("%lld", &MOD);
+ 
+    // Chuyển A và B về modulo MOD
+    long long a_mod = string_to_mod(A, MOD);
+    long long b_mod = string_to_mod(B, MOD - 1); // Áp dụng Định lý Fermat nhỏ
+ 
+    // Tính kết quả A^B % MOD
+    long long result = power_mod(a_mod, b_mod, MOD);
+ 
+    // In kết quả
+    printf("%lld\n", result);
+ 
+    return 0;
+}
+Giải thích chi tiết
+
+Chuyển đổi chuỗi thành số theo modulo:
+
+Với A và B, do rất lớn nên cần đọc chúng dưới dạng chuỗi.
+
+Sử dụng phép chia lấy dư để chuyển từng ký tự thành giá trị modulo MOD (hoặc MOD − 1).
+
+Sử dụng Định lý Fermat nhỏ:
+
+Nếu MOD là số nguyên tố, ta áp dụng định lý Fermat nhỏ để tính B mod (MOD−1) vì A^(MOD−1) ≡ 1(mod MOD).
+
+Lũy thừa nhị phân:
+
+Tính A^B mod MOD với số mũ B bằng cách nhân dồn theo phương pháp chia đôi:
+
+Nếu B chẵn: A^B = (A^(B/2)^2
+
+Nếu B lẻ: A^B = A × A^(B−1)
+
+Độ phức tạp:
+
+Tính A mod MOD: O(∣A∣).
+
+Tính B mod (MOD−1): O(∣B∣).
+
+Tính A^B mod MOD: O(log⁡B).
+
+Tổng độ phức tạp: O(∣A∣+∣B∣+log⁡B).
+
+Ví dụ minh họa
+
+Input:
+
+123456789123456789123456789
+987654321987654321987654321
+1000000007
+Output:
+
+611898010

@@ -1,0 +1,180 @@
+Thuật toán sắp xếp Quick Sort
+1. Giới thiệu thuật toán Quick Sort
+Thuật toán Quick Sort là một trong những thuật toán sắp xếp hiệu quả nhất với:
+
+Độ phức tạp trung bình: O(nlog⁡n).
+
+Độ phức tạp tốt nhất: O(nlog⁡n).
+
+Độ phức tạp tệ nhất: O(n^2) (xảy ra khi mảng đã được sắp xếp hoặc pivot không chọn được hợp lý).
+
+Nguyên lý hoạt động:
+
+Chọn một phần tử làm pivot (điểm chốt).
+
+Chia mảng thành hai phần:
+
+Phần có các phần tử nhỏ hơn hoặc bằng pivot.
+
+Phần có các phần tử lớn hơn pivot.
+
+Gọi đệ quy sắp xếp hai phần này.
+
+Gộp lại để có mảng sắp xếp hoàn chỉnh.
+
+2. Cú pháp tổng quan
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivotIndex = partition(arr, low, high);
+ 
+        quickSort(arr, low, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, high);
+    }
+}
+ 
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high]; // Chọn phần tử cuối làm pivot
+    int i = low - 1;
+ 
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+ 
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+ 
+void swap(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+3. Giải thích chi tiết
+3.1. Hàm partition()
+Mục đích: Chọn một phần tử làm pivot và phân mảng thành hai phần:
+
+Các phần tử nhỏ hơn hoặc bằng pivot nằm bên trái.
+
+Các phần tử lớn hơn pivot nằm bên phải.
+
+Cách hoạt động:
+
+Chọn phần tử cuối làm pivot.
+
+Duyệt qua mảng, di chuyển phần tử nhỏ hơn pivot vào trước.
+
+Đổi vị trí pivot về vị trí trung tâm (sắp xếp hợp lý).
+
+3.2. Hàm quickSort()
+Mục đích: Gọi đệ quy để sắp xếp các mảng con do hàm partition() chia nhỏ.
+
+Dừng đệ quy: Khi mảng có một phần tử hoặc rỗng (tức là low >= high).
+
+3.3. Hàm swap()
+Mục đích: Hoán đổi giá trị của hai biến.
+
+4. Ví dụ cụ thể
+4.1. Chương trình minh họa
+#include <stdio.h>
+ 
+// Hoán đổi hai phần tử
+void swap(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+ 
+// Chia mảng và trả về chỉ số của pivot
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+ 
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+ 
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+ 
+// Hàm Quick Sort
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivotIndex = partition(arr, low, high);
+ 
+        // Gọi đệ quy
+        quickSort(arr, low, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, high);
+    }
+}
+ 
+// In mảng
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+ 
+int main() {
+    int arr[] = {10, 7, 8, 9, 1, 5};
+    int size = sizeof(arr) / sizeof(arr[0]);
+ 
+    printf("Mảng ban đầu: ");
+    printArray(arr, size);
+ 
+    quickSort(arr, 0, size - 1);
+ 
+    printf("Mảng sau khi sắp xếp: ");
+    printArray(arr, size);
+ 
+    return 0;
+}
+4.2. Kết quả
+Mảng ban đầu: 10 7 8 9 1 5
+Mảng sau khi sắp xếp: 1 5 7 8 9 10
+5. Độ phức tạp thuật toán
+Tốt nhất : O(nlog⁡n), mỗi lần chia đôi mảng và đệ quy.
+
+Trung bình : O(nlog⁡n), xác suất chọn pivot hợp lý cao.
+
+Tệ nhất : O(n^2), khi pivot luôn là phần tử lớn nhất/nhỏ nhất.
+
+Không gian : O(log⁡n), do stack đệ quy sinh ra.
+
+6. Điểm mạnh và hạn chế
+Điểm mạnh:
+Rất nhanh trong hầu hết các trường hợp.
+
+Không cần thêm không gian cho mảng phụ.
+
+Hạn chế:
+Hiệu suất kém trong trường hợp mảng đã sắp xếp.
+
+Không ổn định (vị trí của các phần tử bằng nhau có thể thay đổi).
+
+7. Bài tập thực hành
+Bài tập 1:
+
+Viết chương trình sắp xếp mảng các số thực sử dụng thuật toán Quick Sort.
+
+Bài tập 2:
+
+Cải thiện thuật toán để chọn pivot thông minh hơn (chọn trung vị của 3 phần tử đầu, cuối, giữa).
+
+Bài tập 3:
+
+Viết chương trình sử dụng Quick Sort để sắp xếp chuỗi ký tự.
+
+8. Tổng kết
+Quick Sort là một thuật toán sắp xếp mạnh mẽ với độ phức tạp trung bình là O(nlog⁡n).
+
+Việc hiểu rõ cách chọn pivot và quản lý đệ quy giúp bạn áp dụng Quick Sort hiệu quả hơn.
+
+Thực hành các bài tập với mảng số nguyên, số thực, và chuỗi ký tự để nắm chắc thuật toán.

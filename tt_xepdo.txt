@@ -1,0 +1,134 @@
+Solution: Xếp đồ
+ĐỀ BÀI
+Có n đồ vật và hai cái túi. Đồ vật thứ i (i = 1, 2, .., n) có khối lượng là ai. Túi thứ nhất có thể đựng các đồ vật mà tổng khối lượng các đồ vật đó không quá M1. Túi thứ hai có thể chứa các đồ vật mà tổng khối lượng không quá M2.
+
+Yêu cầu: Hãy tìm cách xếp các đồ vật vào túi (2 túi) để số đồ vật được xếp là nhiều nhất.
+
+Đầu vào:
+- Dòng đầu gồm 3 số nguyên dương n, M1, M2 (n ≤ 20, M1, M2 < 108)
+
+- Dòng thứ 2 ghi n số nguyên dương a1, a2, ... , an. (a1,a2, ..., an <108)
+
+Đầu ra:
+
+- Số đồ vật nhiều nhất có thể xếp vào túi
+
+Ví dụ:
+
+input
+
+4 75614873 92525870
+38459078 34194198 15596458 36808406
+
+output
+
+4
+
+SOLUTION THAM KHẢO
+Vì số lượng đồ vật n nhỏ (tối đa 20), chúng ta có thể sử dụng kỹ thuật duyệt tổ hợp (brute-force) để kiểm tra tất cả các cách xếp đồ vật vào hai túi.
+
+Chi tiết thuật toán
+Phân tích:
+
+Ta cần kiểm tra tất cả các cách phân chia n đồ vật thành hai nhóm sao cho:
+
+Tổng trọng lượng nhóm 1 không vượt quá M1.
+
+Tổng trọng lượng nhóm 2 không vượt quá M2.
+
+Xác định số lượng đồ vật được xếp vào cả hai nhóm (càng nhiều càng tốt).
+
+Phương pháp:
+
+Sử dụng bitmask để duyệt tất cả 2^n cách phân bố đồ vật (vì n ≤ 20, 2^20 ≈ 10^6, đảm bảo khả năng xử lý).
+
+Tính tổng trọng lượng của các đồ vật được xếp vào mỗi túi trong từng phân bố.
+
+Cập nhật kết quả khi tìm được cách phân chia hợp lệ.
+
+Giải thuật chi tiết:
+
+Sử dụng một vòng lặp qua tất cả các bitmask từ 0 đến 2^n - 1.
+
+Với mỗi bitmask, kiểm tra cách xếp đồ vật vào hai túi.
+
+Lưu kết quả tối ưu (số lượng đồ vật nhiều nhất).
+
+Cài đặt:
+
+#include <stdio.h>
+ 
+#define MAX_N 20
+ 
+int n, M1, M2;
+int weights[MAX_N];
+ 
+int maxItems() {
+    int max_count = 0;
+    
+    // Duyệt tất cả các bitmask từ 0 đến 2^n - 1
+    for (int mask = 0; mask < (1 << n); mask++) {
+        int sum1 = 0, sum2 = 0, count = 0;
+        
+        // Duyệt qua từng đồ vật
+        for (int i = 0; i < n; i++) {
+            if (mask & (1 << i)) {
+                // Đồ vật i xếp vào túi 1
+                sum1 += weights[i];
+            } else {
+                // Đồ vật i xếp vào túi 2
+                sum2 += weights[i];
+            }
+            count++;
+        }
+        
+        // Kiểm tra nếu tổng khối lượng hợp lệ cho cả hai túi
+        if (sum1 <= M1 && sum2 <= M2) {
+            if (count > max_count) {
+                max_count = count;
+            }
+        }
+    }
+    
+    return max_count;
+}
+ 
+int main() {
+    // Nhập dữ liệu
+    scanf("%d %d %d", &n, &M1, &M2);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &weights[i]);
+    }
+    
+    // Tìm và in kết quả
+    int result = maxItems();
+    printf("%d\n", result);
+    
+    return 0;
+}
+Giải thích chương trình
+Nhập dữ liệu đầu vào:
+
+Đọc n, M1, M2 và khối lượng các đồ vật.
+
+Hàm maxItems:
+
+Sử dụng bitmask để kiểm tra tất cả các cách xếp đồ vật vào hai túi.
+
+Tính tổng khối lượng mỗi túi và kiểm tra tính hợp lệ.
+
+Cập nhật số lượng đồ vật được xếp nhiều nhất khi cần.
+
+Xuất kết quả:
+
+In ra số đồ vật nhiều nhất có thể xếp được.
+
+Ví dụ chạy thử
+Input:
+
+4 75614873 92525870
+38459078 34194198 15596458 36808406
+Output:
+
+4
+Chương trình đảm bảo tối ưu do giới hạn n ≤ 20 và các phép tính tổng trên hai túi được xử lý gọn gàng.
